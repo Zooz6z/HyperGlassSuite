@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Back Stacked Frosted Glass Card -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.22"
+        android:strokeColor="#FFFFFF"
+        android:strokeAlpha="0.45"
+        android:strokeWidth="1.2"
+        android:pathData="M34,28 L74,28 C80,28 84,32 84,38 L84,64 C84,70 80,74 74,74 L34,74 C28,74 24,70 24,64 L24,38 C24,32 28,28 34,28 Z" />
+    <!-- Front Elevated Liquid Glass Card -->
+    <path
+        android:fillColor="#E0F2FE"
+        android:fillAlpha="0.34"
+        android:strokeColor="#FFFFFF"
+        android:strokeAlpha="0.88"
+        android:strokeWidth="1.8"
+        android:pathData="M30,36 L78,36 C83.5,36 88,40.5 88,46 L88,70 C88,75.5 83.5,80 78,80 L30,80 C24.5,80 20,75.5 20,70 L20,46 C20,40.5 24.5,36 30,36 Z" />
+    <!-- Top-Left Specular Sheen -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.42"
+        android:pathData="M30,37 L74,37 C70,45 50,51 22,50 L22,46 C22,41 25.5,37 30,37 Z" />
+    <!-- iOS Toggle Pill Emblem inside Glass Card -->
+    <path
+        android:fillColor="#30D158"
+        android:pathData="M43,50 L65,50 C70.5,50 75,54.5 75,60 C75,65.5 70.5,70 65,70 L43,70 C37.5,70 33,65.5 33,60 C33,54.5 37.5,50 43,50 Z" />
+    <!-- Glass Switch Knob -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M65,52.5 A7.5,7.5 0 1,1 65,67.5 A7.5,7.5 0 1,1 65,52.5 Z" />
+</vector>
