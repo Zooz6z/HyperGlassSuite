@@ -209,8 +209,8 @@ object HyperGlassPrefs {
         val root = JSONObject()
         root.put("appName", "HyperGlass")
         root.put("packageName", PKG)
-        root.put("versionCode", 4)
-        root.put("versionName", "1.3")
+        root.put("versionCode", 5)
+        root.put("versionName", "1.4")
         val items = JSONArray()
         for ((k, def) in BOOL_DEFAULTS) {
             items.put(JSONObject().apply {

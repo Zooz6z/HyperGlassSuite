@@ -4,6 +4,7 @@ import com.zeyad.hyperglass.HyperGlassPrefs
 
 import android.graphics.RectF
 import android.view.View
+import dalvik.system.BaseDexClassLoader
 import dalvik.system.PathClassLoader
 import de.robv.android.xposed.XC_MethodHook
 import de.robv.android.xposed.XposedBridge
@@ -66,21 +67,22 @@ object KashiGlassHook {
         }
 
         try {
-            XposedHelpers.findAndHookConstructor(
-                PathClassLoader::class.java,
-                String::class.java,
-                ClassLoader::class.java,
-                hook
-            )
-            XposedHelpers.findAndHookConstructor(
-                PathClassLoader::class.java,
-                String::class.java,
-                String::class.java,
-                ClassLoader::class.java,
-                hook
-            )
+            XposedBridge.hookAllConstructors(BaseDexClassLoader::class.java, hook)
+            XposedBridge.hookAllConstructors(PathClassLoader::class.java, hook)
+            val loadedApk = XposedHelpers.findClassIfExists("android.app.LoadedApk", null)
+            if (loadedApk != null) {
+                XposedHelpers.findAndHookMethod(loadedApk, "getClassLoader", object : XC_MethodHook() {
+                    override fun afterHookedMethod(param: MethodHookParam) {
+                        val pkgName = runCatching { XposedHelpers.getObjectField(param.thisObject, "mPackageName") as? String }.getOrNull() ?: return
+                        if (pkgName.contains("systemui.plugin", ignoreCase = true)) {
+                            val cl = param.result as? ClassLoader ?: return
+                            tryHookPluginClassLoader(cl)
+                        }
+                    }
+                })
+            }
         } catch (t: Throwable) {
-            XposedBridge.log("[$TAG] PathClassLoader hook failed: $t")
+            XposedBridge.log("[$TAG] ClassLoader hook failed: $t")
         }
     }
 
