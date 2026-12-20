@@ -180,7 +180,7 @@ class MainActivity : Activity() {
             setTextColor(Color.WHITE)
         })
         titles.addView(TextView(this).apply {
-            text = "Native Liquid Glass Suite · v1.3"
+            text = "Native Liquid Glass Suite · v1.5"
             textSize = 12f
             setTextColor(Color.argb(185, 224, 242, 254))
         })

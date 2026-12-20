@@ -129,9 +129,10 @@ object Ios27SystemUiHook {
                 val v = stack.removeFirst()
                 val resName = safeResName(ctx, v.id)
 
-                // 1. Hide Android expand chevron for clean iOS 27 look
-                if (hideChevron && (resName.contains("expand_button") || resName == "expand_button_icon")) {
-                    v.visibility = View.GONE
+                // 1. Keep expand button clickable at all times so manual notification expand ALWAYS works
+                if (resName.contains("expand_button") || resName == "expand_button_icon") {
+                    if (v.visibility == View.GONE) v.visibility = View.VISIBLE
+                    v.alpha = if (hideChevron) 0f else 1f
                 }
 
                 // 2. Hide redundant Android header bullet separator ("•")
@@ -171,6 +172,8 @@ object Ios27SystemUiHook {
                             if (isHeadsUp) {
                                 v.maxLines = 2
                                 v.ellipsize = TextUtils.TruncateAt.END
+                            } else {
+                                v.maxLines = Integer.MAX_VALUE
                             }
                         }
                         "time", "chronometer" -> {

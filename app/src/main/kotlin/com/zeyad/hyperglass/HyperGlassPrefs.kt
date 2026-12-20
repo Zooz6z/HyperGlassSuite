@@ -62,7 +62,7 @@ object HyperGlassPrefs {
         KEY_ENABLE_UNIVERSAL_GLASS to true,
         KEY_UNIVERSAL_FLOATING_NAV to true,
         KEY_NOTIF_SQUIRCLE_ICONS to true,
-        KEY_NOTIF_HIDE_CHEVRON to true,
+        KEY_NOTIF_HIDE_CHEVRON to false,
         KEY_NOTIF_PILL_ACTIONS to true,
         KEY_NOTIF_COMPACT_HEADSUP to true
     )
@@ -200,7 +200,7 @@ object HyperGlassPrefs {
     // Notifications fine-tuning
     fun glassSlider(): Int = getInt(KEY_NOTIF_GLASS_SLIDER, 50).coerceIn(0, 100)
     fun squircleIcons(): Boolean = getBool(KEY_NOTIF_SQUIRCLE_ICONS, true)
-    fun hideChevron(): Boolean = getBool(KEY_NOTIF_HIDE_CHEVRON, true)
+    fun hideChevron(): Boolean = getBool(KEY_NOTIF_HIDE_CHEVRON, false)
     fun pillActions(): Boolean = getBool(KEY_NOTIF_PILL_ACTIONS, true)
     fun compactHeadsUp(): Boolean = getBool(KEY_NOTIF_COMPACT_HEADSUP, true)
 
@@ -209,8 +209,8 @@ object HyperGlassPrefs {
         val root = JSONObject()
         root.put("appName", "HyperGlass")
         root.put("packageName", PKG)
-        root.put("versionCode", 5)
-        root.put("versionName", "1.4")
+        root.put("versionCode", 6)
+        root.put("versionName", "1.5")
         val items = JSONArray()
         for ((k, def) in BOOL_DEFAULTS) {
             items.put(JSONObject().apply {
